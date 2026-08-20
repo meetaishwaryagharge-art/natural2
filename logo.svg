@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="48" height="48">
+  <!-- Outer Crosshairs (Dark Navy) -->
+  <path d="M 100 10 L 100 35 M 100 165 L 100 190 M 10 100 L 35 100 M 165 100 L 190 100" 
+        stroke="#1E1E4B" stroke-width="8" stroke-linecap="square"/>
+  
+  <path d="M 100 25 A 75 75 0 0 1 175 100" fill="none" stroke="#1E1E4B" stroke-width="12"/>
+  <path d="M 175 100 A 75 75 0 0 1 100 175" fill="none" stroke="#1E1E4B" stroke-width="12"/>
+  <path d="M 100 175 A 75 75 0 0 1 25 100" fill="none" stroke="#1E1E4B" stroke-width="12"/>
+  <path d="M 25 100 A 75 75 0 0 1 100 25" fill="none" stroke="#1E1E4B" stroke-width="12"/>
+
+  <!-- Inner Green Circle Ring -->
+  <circle cx="100" cy="100" r="52" fill="none" stroke="#90C53B" stroke-width="18"/>
+
+  <!-- Inner White Field -->
+  <circle cx="100" cy="100" r="42" fill="#FFFFFF"/>
+
+  <!-- Pest/Bug Vector (Navy Body + Orange Eyes) -->
+  <g fill="#1E1E4B">
+    <!-- Antennae -->
+    <path d="M 94 62 C 92 56 87 56 85 58 M 106 62 C 108 56 113 56 115 58" 
+          stroke="#1E1E4B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Head -->
+    <ellipse cx="100" cy="67" rx="8" ry="6"/>
+    <!-- Eyes -->
+    <circle cx="95" cy="66" r="2.5" fill="#ECA218"/>
+    <circle cx="105" cy="66" r="2.5" fill="#ECA218"/>
+    <!-- Thorax -->
+    <ellipse cx="100" cy="82" rx="10" ry="8"/>
+    <!-- Abdomen -->
+    <path d="M 90 92 Q 100 88 110 92 Q 112 110 100 135 Q 88 110 90 92 Z"/>
+    <!-- Abdomen Stripes -->
+    <path d="M 92 100 Q 100 104 108 100 M 94 110 Q 100 114 106 110 M 96 120 Q 100 123 104 120" 
+          stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+    <!-- Legs -->
+    <!-- Top Legs -->
+    <path d="M 92 78 Q 78 72 70 65 M 108 78 Q 122 72 130 65" stroke="#1E1E4B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- Middle Legs -->
+    <path d="M 90 84 Q 72 88 66 102 M 110 84 Q 128 88 134 102" stroke="#1E1E4B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <!-- Bottom Legs -->
+    <path d="M 92 92 Q 74 105 76 130 M 108 92 Q 126 105 124 130" stroke="#1E1E4B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural Pest Solutions — Pest Control Services in Mumbai</title>
+<meta name="description" content="Natural Pest Solutions offers bedbug, cockroach, termite, rodent, mosquito and general pest control services across Mumbai. Book a same-day inspection: 08048039717.">
+<link rel="icon" href="https://cdn.nowfloats.com/nf/v1/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+  /* --- CUSTOM STYLES FOR INTEGRATED PEST STICKERS & ICONS --- */
+  
+  /* Service Card Base Styling */
+  .svc-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .svc-card:hover {
+    transform: translateY(-5px);
+  }
+  .svc-media {
+    position: relative;
+    overflow: hidden;
+  }
+  .svc-media img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .svc-icon {
+    position: absolute;
+    bottom: -20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 3;
+    font-size: 1.5rem;
+    color: #2e7d32; /* Theme primary green */
+    border: 2px solid #e8f5e9;
+  }
+
+  /* Pest Floating Sticker Styling */
+  .pest-sticker {
+    position: absolute;
+    z-index: 4;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: floatAnimation 4s ease-in-out infinite;
+  }
+  .pest-sticker img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+  .pest-sticker:hover {
+    transform: scale(1.25) rotate(8deg) !important;
+  }
+
+  /* Keyframe Animation for Floating Effect */
+  @keyframes floatAnimation {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  /* Alternative Floating Offset for Visual Variety */
+  .float-alt {
+    animation-delay: -2s;
+    animation-duration: 4.5s;
+  }
+
+  /* Category Badge Styling Inside Cards */
+  .tag-cat {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2e7d32;
+    background-color: #e8f5e9;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* CTA Banner Styling with Integrated Pest Overlay */
+  .promo-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+    border-radius: 16px;
+    padding: 3.5rem 2.5rem;
+  }
+  .cta-pest-bg {
+    position: absolute;
+    opacity: 0.12;
+    pointer-events: none;
+    right: -20px;
+    bottom: -30px;
+    width: 320px;
+    height: 320px;
+    object-fit: contain;
+  }
+
+  /* --- ON-SITE GALLERY SECTION FIXES (NO OVERLAP, CLEAN FIT) --- */
+  .onsite-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+
+  .onsite-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none !important;
+  }
+
+  .onsite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(22, 22, 66, 0.12);
+  }
+
+  .onsite-img-wrap {
+    width: 100%;
+    height: 280px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .onsite-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .onsite-card:hover .onsite-img-wrap img {
+    transform: scale(1.05);
+  }
+
+  .onsite-caption {
+    padding: 14px 18px;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .onsite-caption span {
+    display: block;
+    color: #161642;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top utility bar -->
+<div class="topbar d-none d-md-block">
+  <div class="container-xl d-flex justify-content-between">
+    <div>
+      <i class="bi bi-geo-alt"></i> 
+      <!-- WRAP IN GOOGLE LINK -->
+      <a href="https://maps.google.com/?q=Mumbai,400066,India" target="_blank" rel="noopener">Mumbai · 400066, India</a>
+      &nbsp; | &nbsp; Serving Borivali, Malad, Mira Road, Dahisar, Andheri, Bandra &amp; Western Suburbs
+    </div>
+    <div><a href="mailto:info@naturalpestsolutions.in"><i class="bi bi-envelope"></i> info@naturalpestsolutions.in</a> &nbsp; | &nbsp; Mon–Sun, 9am–8pm</div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-nps">
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.svg" alt="Natural Pest Solutions Logo" class="brand-logo" style="height: 42px; width: auto;">
+      <div>
+        <span class="brand-mark">Natural Pest Solutions</span>
+        <span class="brand-sub">Health-first pest management · Mumbai</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-target="#navMain" data-bs-toggle="collapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <a href="tel:08048039717" class="nav-call ms-lg-4 mt-3 mt-lg-0"><i class="bi bi-telephone-fill"></i> +91 9987294759</a>
+      <a href="contact.html" class="btn-nps ms-lg-4 mt-3 mt-lg-0">Get a Free Quote</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-tag">
+  <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+  <div class="hero-slide" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkP5yYxZk2K8vnzkewzmm8XLTBgc8RX9zdWzxY1Y3gng&s=10');"></div>
+  <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/4894608/pexels-photo-4894608.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+
+  <div class="container-xl">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <h1>The Natural Pest Solutions Pros. <em>Health-first</em>, every visit.</h1>
+        <p class="hero-lede">Pests carry more than a nuisance — malaria, dengue and food-poisoning germs travel with them. Our licensed technicians run bedbug, termite, cockroach, rodent and mosquito treatments across Mumbai's western suburbs, with every step explained before we start.</p>
+        <div class="hero-cta-row">
+          <a href="contact.html" class="btn-nps">Get a Free Quote <i class="bi bi-arrow-up-right"></i></a>
+          <a href="tel:+91 9987294759" class="btn-nps on-dark">Call +91 9987294759</a>
+        </div>
+
+        <div class="hero-check">
+          <label>Check service in your area</label>
+          <div class="row-inline">
+            <select id="areaSelect">
+              <option>Borivali</option>
+              <option>Malad</option>
+              <option>Mira Road</option>
+              <option>Dahisar</option>
+              <option>Other Western Suburb</option>
+            </select>
+            <button type="button" onclick="window.location.href='contact.html'">Check <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <div class="badge-strip">
+          <span class="b-item"><i class="bi bi-shield-check"></i> Trained Technicians</span>
+          <span class="b-item"><i class="bi bi-droplet-half"></i> Odour-controlled Formulas</span>
+          <span class="b-item"><i class="bi bi-clock-history"></i> Flexible Slots</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROMO STRIP -->
+<section class="section-tight">
+  <div class="container-xl">
+    <div class="promo-card reveal" style="background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://chennaipestcontrolservice.com/assets/img/service/pest-control.jpg') center/cover no-repeat; padding: 2.5rem; border-radius: 12px; position: relative; overflow: hidden;">
+      
+      <div class="row align-items-center gy-4 position-relative" style="z-index: 2;">
+        <div class="col-lg-8">
+          <span class="eyebrow on-dark">Limited-Time Offer</span>
+          <h2 class="section-title mt-3 mb-0" style="color:#fff;">Save <span class="amt">₹500</span> on your first pest control service</h2>
+          <p class="section-lede mt-2" style="color:rgba(255,255,255,.75);">Book any recurring pest control plan this month and get ₹500 off — quote code WELCOME500 when you call.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="contact.html" class="btn-nps">Claim Offer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / ABOUT STRIP -->
+<section class="section">
+  <div class="container-xl">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5 reveal">
+        <div class="position-relative">
+          <img src="home.webp" alt="Natural Pest Solutions technician at work in Mumbai" class="w-100" style="aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);">
+          <div class="hero-ticket position-absolute" style="bottom:-2rem; right:-1.5rem; max-width:220px;">
+            <div class="tag-eyebrow">Head Office</div>
+            <div class="tag-stat" style="font-size:1.8rem;">Mumbai HQ<span>400066, India</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1 reveal reveal-delay-1">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="section-title mt-3">Protect health first. Pests come second.</h2>
+        <p class="section-lede">Pests can transmit dangerous diseases — malaria, dengue and food-poisoning germs among them. That's the reason Natural Pest Solutions exists: not just to clear an infestation, but to protect the people living and working around it. Every treatment is planned around your household or business, not a one-size checklist.</p>
+        <div class="row mt-4 g-3">
+          <div class="col-sm-6">
+            <div class="d-flex gap-3">
+              <i class="bi bi-check2-circle text-leaf fs-4"></i>
+              <div><strong>Licensed formulations</strong><p class="mb-0 text-secondary small">Odour-controlled, water and oil-based options.</p></div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex gap-3">
+              <i class="bi bi-check2-circle text-leaf fs-4"></i>
+              <div><strong>Residential + commercial</strong><p class="mb-0 text-secondary small">Homes, offices, housing societies.</p></div>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="btn-nps outline mt-4">Read Our Full Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip section-alt py-5">
+  <div class="container-xl">
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="stat-num" data-count="9">0</div><div class="stat-label">Pest Categories</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-label">Suburbs Covered</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="stat-num" data-count="24" data-suffix="h">0</div><div class="stat-label">Response Window</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Trained Technicians</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES SECTION WITH EXACT NAMES & DATA FROM INDEX FILE -->
+<section class="section">
+  <div class="container-xl">
+    <div class="row mb-5">
+      <div class="col-lg-7 reveal">
+        <span class="eyebrow">Our Services</span>
+        <h2 class="section-title mt-3">Specialised prevention, targeted treatment.</h2>
+        <p class="section-lede">Nine treatment categories, one trained crew — every plan is built around your property during a free inspection.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- 1. Termite Control Service -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShYZ-Tiyq1nOh-2EMKkCp6VmFyypsaMADqCs-JTlvBjA&s=10" alt="Termite control service">
+            <div class="svc-icon"><i class="bi bi-house-dash-fill"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Termite Pest Control</span>
+            <h4>Termite Control Service</h4>
+            <p>Chemical soil barriers, baiting systems and direct wood treatments for full-structure termite protection.</p>
+            <a href="termite-control.html" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Mosquitoes Pest Control -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcCBoCfRazVpUx1PSnwCYdkHZJ0FfnjzK70nD89EcbSUyus6KQJqqgRhLY&s=10" alt="Mosquito fogging service">
+            <div class="svc-icon"><i class="bi bi-cloud-haze2-fill"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Mosquito Service</span>
+            <h4>Mosquitoes Pest Control</h4>
+            <p>Dusk-hour fogging and spraying carried out in the immediate surroundings of your building to control mosquito breeding.</p>
+            <a href="mosquito-control.html" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Bedbugs Pest Control -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4mdgkWwKQEiutPcOAO5K3XeuUVcYx5h8Qwzi08efJnw&s=10" alt="Bedbug pest control service">
+            <div class="svc-icon"><i class="bi bi-bug-fill"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Bedbugs Service</span>
+            <h4>Bedbugs Pest Control</h4>
+            <p>Whole-house water-based spraying treatment. Premises should stay closed for 2–3 hours after service.</p>
+            <a href="services.html#bedbugs" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Wood-Borer Control Service -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgBXaYVEd1SW3NU63WIrsrlK5hk99a5Und3fboaWWyVzCDu0MPelAEbXE_&s=10" alt="Wood borer control service">
+            <div class="svc-icon"><i class="bi bi-box-seam-fill"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Wood Borer</span>
+            <h4>Wood-Borer Control Service</h4>
+            <p>Oil-based, odour-controlled spraying for furniture and structural timber. Keep premises closed 2–4 hours.</p>
+            <a href="services.html#woodborer" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Sanitize Service -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIzYtwMqvnLVyDINWxF1pZTvN6HnXu015WRv1NeKZSKPREebQFsqeb1vGs&s=10" alt="Sanitize and disinfectant service">
+            <div class="svc-icon"><i class="bi bi-shield-fill-check"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Disinfectant</span>
+            <h4>Sanitize Service</h4>
+            <p>Full sanitization service — only one occupant should remain present with the technician to monitor the process.</p>
+            <a href="services.html#disinfectant" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Rat Guards Service -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="svc-card">
+          <div class="svc-media">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQBDgMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAADAAIEBQYBBwj/xAA/EAABAwIEBAMECQIDCQAAAAABAAIDBBEFEiExBiJBURNhcQcyUoEUIyQzQnKRobEVNENiwRYlRXOCg9Hh8P/EABkBAAMBAQEAAAAAAAAAAAAAAAECAwAEBf/EACQRAAICAgICAwADAQAAAAAAAAABAhEhMQMSMkEEE1EiI0MF/9oADAMBAAIRAxEAPwDbBOCZdOBXMXCNTwhtKICLarAHAodafscv5UQWtcINcfscv5UJaNHaKhh5nIjj9Wo8R3RXH6tcaO5nWlSGHlUNp1Uhp5UUZhGv5Shvk5SuB3KUF7jkWbFos8FmaJHNcRdW4Oq82xvGXYPV0st7Nc8Ard4VXx19LHNG4cw2XRxPBzcsc2WQKcw6oYOicw86tHZFnkvtrdZ1Jf4z/C8vilDbmy9Q9tIzSU1/iP8AC83w+l+ky5BumvIyVoaHOftoFMZhdTVUzp2ss1o7bo8GHSySGANs4HXTZem8NYbSPo46OoDbPFnabrS5LwikOBxXaR4w7MCcwsVbUesQPkt/x17Oqeiw+TEMJBaWcz4wdHBZqi4bxh9EyobRvMTm3FtUkosS0VVtFsPZgbY9J+QLLSRPjeY3sLXt3aRYhaj2aacQH/l/6pY+QHo9lkPKExoLnADquv8AdQ87m6t3Cq9iILPEYrX6oDiuPnmlP1mwTLoOrwFCJ6Ly32nYLVVEkT/FJjLgC2+m69QJWW44ANI09QQgGKsxNBTR0ULI2i2t3JYxLFI9gi0siOfclVtWfrbrWVSyV8h51yQ6BMlPOuv1a2yzHR7cE4JgTgkJBAnjayE1EaiYIEDETahm9B/KNdR8SP2Cb0H8hLLxYY+SKWI7orj9WgRndEefq1xrR2iadVIaeVRGnVSWnlRQGdbsUwjlITm7FK26NAMT7RoGyUcYPvZhY9kH2c8TPpqgUVW/TbUqT7RzlpYCPiCwhzZ2zwaSM7dVaDpE5qz6TikEjQ5pFiERpu4LF8CY8azD2sqbh7dDcLYxOD3XZqqwmnKjmnFpWeV+2PWWm/Mf4XneH01TNVMbRNLpb6r0T2wfe02a4GY6rns7wtkGHSV723e8EtJ6J2smi6RFw+hkY9ss4DHXActtTMpWmBsZFyQbhZygZNUtqXSE87zYK4wLCJ2ztnme5zRoB2VYUhZym/ZqcYtVYNPA29zGRp6KDwVicddg8bJGBskXI5vmNFb5I2wBp2doSsFU+Jw9xKHwkilrH8w6ByrgjRoeLuFKTFaZ8sLWsqGi7XALD8E0s1BxU6Cdha9rCNtD5r1OjmY6MOfIP1USswmnqMRjrogGysBFx1CnKHtDJui0eeUIRKc82FkIlSlsZaESmOckShOclCce+yzHGUgdRfp/Kv5nG2iy3FbiaQrDRMsXaqvrTzqVmUKuNnBYrHZXynnT/wAIQJjZye08oQlodbPcAU4FMBXQlJBQU8ITUS6JggKjYobUEvyH7o4KjYr/AGEnqP5Sz8WGC/kilYUR55ECM6BEkPLZcaO32JpUpp5QoTCpQPKEUBhGnlXQUJp5U4FOKYv2m3NJT2+ILMcK0/jYzSiQXaZNQeq03tJlYynps+xcFXcINjfiNM+N7TzqtPrZNtdqPYaSipYGDw4WNuOgspkXI6zdFHiPI30RGO51aNXZyybMbxziUUVdTUc9MJxO7KLWNvkVZNbRU2HshjyxZh7uypuK8juKsNEmoLjupHFD4mvh8Mm/kpfL5JcfE3HY/DBSkkyZS09PGz6twJJV7ROaylLRuvOcQrqjDpICRyPtqtbguJMc0eIbBwW+C+X6r5Hk3NGN0i1NQ57bdFn+KoRXYZI0e+3VrhvdWVWHTRu+iSWd01Vdh8WIx1ROJuaYemq6ufmXDxPkfojGNuim4WxOsqpm0k5eXs0tbovTqOnywAuHRZ8T4fRXqGtjaR+KwQf9qWTuMVO/O47WK8n4f/Zj8jk69HkvyfHa9l/LIBKWfumk6Kvw1s7gZakWJ2Cmkr1Z7wRSOOKE4p7igvKQIGZ2hWY4pP2MrSSnQrNcUf2ZQGiY+6hV56qVdQsQOiJSOyuncnsdyBR5XJ8brtSvQ62e7BOBQwnBKSChPBQgU8FEwRRcWNqB/qP5UgKHjJtQO/MEs3/FjQ8kU8Z2T5DogxlPkOgXGdr2daVJB5QoYKkA8oTIDQRp5V0FDaeVIHdGxTG+0wB9LTA/EFR8D0M7MXglY/6rN7vmtB7QqeWopofCF8puVXcGuLZ4AdDn1XUnXGczV8h7HGbRtvvZPY7nUdjuRvonNdzp47IvR597Rao0mMUU4/A4/ILpr4KuNkhkbt1Khe1F2eph+awzZpmtyte8N8nLTSeGU48ZNVxFi8dVLT07CCGOGoWmwN4kfE117EBeXR3M7TqXXXoOEGYU8biwtI6p4aFkb8YfFC+N7JrA9LqzloqWppyx5WNfWuZC0tmLnDz2UuHFZDGA5+/mqOUWqaE6PaB47w+I6aUwSl0Vjy3WD4ZiqIce8PmzBxIB6hegVFTM6M5X3Z1CzsIY3iOlewWudVJQ44eCoMu1ZZ6BTzCWMZhZwFiE4lRHHw6pttA9HcVpbFQnOQXlOJQnFAagMp0KzvE2tE5aCU6LPcSf2L0BkYu6hYgeS6lE6qJiH3aLGWyplKJEeVClTozoleh1s95BXQmXTgUotBAU8FCBTwVhQoKg42fsY/OFLBULGjaiH5wln4seHkimiOgT5TohRlOlOi5Dt2Jp1CkNPIorTqjtPKiBhAdEg7dMaeVcumQhmuOKiaJsIgBOb3h5Ku4Uv9KgJ+NW/FlVBBGzxgCXaC6quGfv4DsC+66P80Qr+xnqzXcjfRcD9UMO5G+iaCqJ5IvR5z7SHfao/UrFDv0W19oTM1U0k6aqj4Uwf+sYi2JwPhjVyLVsMcINwrg89dXwy5CIs29l6u3CIImc/ROjw+nw2GnhgjaxoKJidWyCNxcdhsumMUkSbt4M7jBgpi0NHVBY+7MwVJjuJCeWwNrusFZ0pcyCPMdCFHkWS/HrJJlqHMpXPDrAbqjwqqdNj8Dr6XVvUwNfSy89hlus9gvLjEAGtnpUJNnqFQ766FGJUJjvFqQfgAUklaQiR0lDcUnFMJQGBSHQqg4i/snq9kOioeIj9hesFGJuomI/dqUomI/cXRYy2VEpTozohyXKUZ0SvQ/s97CcEMeqeEgo8J4QgngomCBQccN6Rv5wpdz0KhY04mjaT0eEs/Fhh5IpoinynRDi2C7KVyHaJp1Rw7kKitOoQa/FKXDoc9TJlJ2aBclFW8IEnWWWIddt0hqQQsbLxdNI61LDGxneS5KNT8TvjINaIi3rYWKsuGdWRfLC6I3tEPLTfmCfwyLPprbXUTjSqjxCnpZKbmBeAAN7qbgrH0z4PGaWltrg9E8rjBJiqnNtHpQPI30CTTqq3+sUzY+psOguUehr4KwAwm9xcX0TxabIyi6MJ7RJMtUxg3K0vs1wsQUAqXt55FlvaGf95wk6gHVarhjHYYqCGIOsANlaNWI06wavF7NgDwdWarHcR18lXCG0xu38RHRW9djNG5h8ScAHcLD4nibIpniiP1Dt1ZyTQijRT4pDJ9DkeXkOZqCn4Vxcz6G1tZu0WsqzHsaZJTup4jqRroqWCF89O1uXQKfWw9mjbwcQHEs7ItGDTdOoi5lfD4fvlyy+DzfQS45d1d4NW+JjEDje5ckapmtyyeu0MfhUwDjdxAuUYlA8VsUAe82GVRziVP8AGklJWUhF0TSUNxUN2K04/GhPximG7wl7Ibo/wlyHRU+LRePAYz1RZcapbe8FXVeMU7tiEexuj/Dz7G69+G1JhaL3K69s01B47joeig8WPbNXh7dlNgrI3YQIwdQE71YquysALnBvcqR9GDR7yjtdleHHujPrmDSyA1nuQBTgHdiqV3EsIPK1yY7iVv4WKH2Ir9TL8B3UFODX/CVmncTP/DGhu4nm6MHzKH2B+pmtyG1ybKDizXyUmWNjnHNe4Hqs6eI6p2wamDH6zObEC+qDn2VGXH1dkuPTRdkKhuxOJoMtZNHG49za6hVHE+FM2qPEPZguo9JPSLdkvZJxXEGYbRvneMzhoxt/eK87xOorauoM9QdXnS97AdrK1x7GWYhURCFj2MjuQHC1z6KqrqgyNjF9bdF18MOuzm5p9sHYY/Dbc3z20N1zLnlvOTkCZC4lwBuSdEqnO2UMvor9iDReYfVQtkYxjWNbe4LtdehUmt4gyOZCYc0oYRmOu6y8z5WsyxOy99EqOaQyMYW3Delkso3keE+qo1MFZPGxrxWmOS3ffyV3w5jdIHNimOQk2bMDdpWAq2uNpH1BY9rr2bvZGonQiG0Ungw9nXNyEeqoVSdnoPEWEsqpw9/NdCoOG3OZySOaEDh3F/pFIIZ3OkfA0Bsh6t6fNazDJvEb5KaeSukZ6o4TJ5nTOPzUGThq12l5IW+mbdul7qqqY366JmxUrMDW8Jw5i6x1Q4uGQBySFo7XWzla8tLS0KO2je/mBsOyCmw9EZil4bbHLzPJ8la0mCRR1THsADgd1exUAcLuPP67rsUOSUAjUFK5ZN1otHU8ktMGOdcWsov9JCuIgCwCyeWjsg8hi2ihdg7UJ2CtWhLR2Tco7BCkHszNPwNpHRRJsCbYm2q1kjQBsoVRYNJIKNGtnnOK8NxyzXLzdNZw2W09mvsFo8QdEZtbg3XG+GY7CRNeAJZMt/s1Kf8AETHcLSH/ABFpsnwvHzXC2QdluwepAA9f1Tg0fLzVlFhMx/CVMiwN594Bch02UeU9LW8k8MJ2BWjZg8TffkATxBhsX3j2uIQNZm207zsxOMT4eeYWiDTmdb3barRur8PisIYrm/XQfuq/E6iTFaWSlgjihifZrnPcANdE6FbMxLiPD1U5rq8Okye5yqXT43w1B9xTvH/bCl4dg0cDRT1dFQyxMN/FaGuztv3srF2GcPt/4XD/ANUbVbtFYJU2YHGJ46/F5p4AGxuaMnRQHtcCA4bLWcR4PRln0jC2tjnYLmFjbB3oO6zElQHss6nkuNC7KRYqkZWsE5Rp5C0bQHF3UDRDqmtYS+5cT+yBHWwwyDMCO4U6OpgnbdnM09xsjTQror2l0rrAFWUFKJGgXyv6EIEgyOBp2hzr2Abrqi1ZxGidGyopJIpJTZjn6D5IvJo4LTDuHamse4sYJwzcA2A9SrQ8F1k7vCZGyFh94utZq2PDNEaLB6djhaRzM77/ABHorWze6lZSjHYdg39DifG+XxpHWu92wA6AK3w6oAcBcfJOxYsAII3Nrm6r6aUh9mDlOlgELyP6NNJIwtGv6KHUAEXu75ITJ9ADv52/0UrRzL5gnvAlFPPmvyhx9Uo2uP8AhvHzUqo8NpDnG+vZKJ8brgZrDqEjHQINy684KIz611xo9vTuE574m9z6hCp5Y/FIDiCXaabJTMvaYgsR8vmo0OUbHQ/spA2Tk0NITCbIu6G5o6rWYGXaaqLUkZCbAqRIB3UCsHI6z7G3ZYKKasDHOu9jT5XQvAgezlbl+aUucP5nMcPy3XLMfp4nh/rZLY6IklCC7kLh21Tfo8zNAb/NS5YC22WVxNt2bH5IJ8dnuyB/8hGzE2XH9S2MNa7sDc/oEE1+Iz6xxykd8uQfuU6MMiAETGs9E/xCPeepUh8gDT102r5oo+97yE/xb90ZlBFb66SWXuS7KP0Fki++1ynNDndP3Wv8QaCxQ09ObwRxg2+G6ZUOzx5QAB2GgRWU993fKyKKYDe5S9g0isgZ4Y0GbyRCHPaeRTssTPdGvZINkf8A5R5Bbsaikqo42Fwe2xII5TY/6KBFhkDWFsL5A3MHkNfpcequamjYKklzA4j4tl0sa0C9r/5RomUqA0jLVXCkNTI6Qud+UHZBbwsYQPAqpWAG+q2bIi8b3HcdE4RxsGYk+pTfbL9E+qJl6fBZYXSSZ2SPcNC9hGU99CpFdTukp2RVbWSFoJsJX3abaEb29FbyyOucgAb57lR3Rg6lt/JFTYeiJ+EYfjDPCmOJExkh3hlt+X4d1pDM/wCBQcHn+oEbjaytBrtqinYkjPYnNLnN2W81Fa9rHAXbd3ncjyVrikbbkXKrRDHHY2BKDaGigsTyHASGx7FWkDwWi38KpaLvsxtyOp6KxgIvdNFgaFPHe65BGQ7Q2CkSC4SYMpGu/RF6MgUrdNdUyBjPG5dhqT3UmS1jl/dAAyysB9TbqpIL0WtOA6PKTp3+JFBLCGvNx+E90Gn92x36hSHNEjcrtlQmcJTS63zTAXMd4cnvdHd1217rGGSNaRdqr65h8N1u3ZT3NI22USoIy6fugFGakblfe+m+osP5XM2bfl/+9VNnpwb5fmOhUKWAtHK35H/ytY1A3SGHYG3p/wC1wSRP1c63qy644EXsNPhJQ7nqQ30WGLHKE4RtteySSkOFjY3spdPExxNwuJIGJQiYNghVOjdEklgeyM1o0R7W2SSSDMi1rRYKGGgusUkk6ASWiw06BQpXue4klJJZGAu3TmC/UpJJgE7D3ODjqVdwyO8O90kkYiyI1bq0E6qu925CSSLNEJHpCXDc7qTTHlakkjEDJROh9F1vvM9Ekk7AdOxQW+80+a6kpew+iyi6HzRzskknEGTtD4yTuNQo8b3OGp2XUkUYa8nv0VbVvcGnVJJAxWeI4uIumz3sNUkkRkQHE508AHcJJLBP/9k=" alt="Rat guard installation service">
+            <div class="svc-icon"><i class="bi bi-slash-circle-fill"></i></div>
+          </div>
+          <div class="svc-body p-4 pt-4">
+            <span class="tag-cat">Rodent Control</span>
+            <h4>Rat Guards Service</h4>
+            <p>Physical barriers — metal discs and cones — fitted around ropes, cables and building bases to stop rats climbing in.</p>
+            <a href="services.html#rodent" class="svc-link">Details <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Category Chips -->
+    <div class="chip-row mt-5 reveal">
+      <a href="services.html#bedbugs" class="chip"><span class="n">01</span> Bedbugs Service</a>
+      <a href="services.html#disinfectant" class="chip"><span class="n">02</span> Disinfectant</a>
+      <a href="services.html#cockroach" class="chip"><span class="n">03</span> Cockroach Control</a>
+      <a href="services.html#rats" class="chip"><span class="n">04</span> Rats Control</a>
+      <a href="services.html#general" class="chip"><span class="n">05</span> General Pest Control</a>
+      <a href="termite-control.html" class="chip"><span class="n">06</span> Termite Pest Control</a>
+      <a href="services.html#woodborer" class="chip"><span class="n">07</span> Wood Borer</a>
+      <a href="mosquito-control.html" class="chip"><span class="n">08</span> Mosquito Service</a>
+      <a href="services.html#rodent" class="chip"><span class="n">09</span> Rodent Control</a>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section section-alt">
+  <div class="container-xl">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow">The Promise</span>
+        <h2 class="section-title mt-3">The Natural Pest Solutions Guarantee</h2>
+        <p class="section-lede">We're not finished until you are. Off-schedule return visits and a clear warranty on every service ticket back up each treatment we run.</p>
+      </div>
+      <div class="col-lg-6 offset-lg-1 reveal reveal-delay-1">
+        <div class="guarantee-box">
+          <div class="g-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <div>
+            <h4 class="mb-2">Free follow-up if pests return</h4>
+            <p class="text-secondary mb-0">If the treated pest reappears within the warranty window noted on your ticket, we come back and re-treat at no extra charge — no arguments, no fine print.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-dark">
+  <div class="container-xl">
+    <div class="row gy-5">
+      <div class="col-lg-4 reveal">
+        <span class="eyebrow on-dark">How It Works</span>
+        <h2 class="section-title mt-3">From call to clear-out in four steps.</h2>
+        <p class="section-lede">A simple, transparent process — no hidden charges, no surprise revisits.</p>
+        <a href="contact.html" class="btn-nps leaf mt-3">Start Step One</a>
+      </div>
+      <div class="col-lg-7 offset-lg-1">
+        <div class="step-row">
+          <div class="step reveal">
+            <h4 class="text-white">Call or Book Online</h4>
+            <p>Tell us the pest, the space, and a convenient slot — morning, afternoon, evening or night.</p>
+          </div>
+          <div class="step reveal reveal-delay-1">
+            <h4 class="text-white">Free On-site Inspection</h4>
+            <p>A technician surveys the affected area and recommends the right treatment plan.</p>
+          </div>
+          <div class="step reveal reveal-delay-2">
+            <h4 class="text-white">Treatment Day</h4>
+            <p>Spraying, fogging, baiting or barrier work carried out with odour-controlled formulas.</p>
+          </div>
+          <div class="step reveal reveal-delay-3">
+            <h4 class="text-white">Follow-up &amp; Warranty</h4>
+            <p>We check back in and stand behind the treatment ticket issued on service day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PREVIEW (ON SITE SECTION) -->
+<section class="section">
+  <div class="container-xl">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gy-3">
+      <div class="reveal">
+        <span class="eyebrow">On Site</span>
+        <h2 class="section-title mt-3">Recent treatment photos</h2>
+      </div>
+      <a href="gallery.html" class="btn-nps outline reveal">View Full Gallery</a>
+    </div>
+
+    <div class="onsite-grid reveal">
+      
+      <a href="1.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="1.png" alt="Comprehensive Home Pest Control">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Comprehensive Home Protection</span>
+        </div>-->
+      </a>
+
+      <a href="2.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="2.png" alt="Perimeter Pest Defense">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Perimeter Pest Defense</span>
+        </div>-->
+      </a>
+
+      <a href="3.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="3.png" alt="Bedbug & Furniture Treatment">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Bedbug & Furniture Treatment</span>
+        </div>-->
+      </a>
+
+      <a href="4.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="4.png" alt="Targeted Insect Management">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Targeted Insect Control</span>
+        </div>-->
+      </a>
+
+      <a href="5.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="5.png" alt="Anti-Termite Treatment">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Anti-Termite Treatment</span>
+        </div>-->
+      </a>
+
+      <a href="6.png" class="onsite-card">
+        <div class="onsite-img-wrap">
+          <img src="6.png" alt="Outdoor & Villa Fogging Treatment">
+        </div>
+        <!--<div class="onsite-caption">
+          <span>Villa & Landscape Treatment</span>
+        </div>-->
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES PREVIEW -->
+<section class="section section-alt">
+  <div class="container-xl">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gy-3">
+      <div class="reveal">
+        <span class="eyebrow">Latest Updates</span>
+        <h2 class="section-title mt-3">Notes from the field</h2>
+      </div>
+      <a href="services.html" class="btn-nps outline reveal">All Updates</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="update-card">
+          <span class="update-date">24 Mar 2026</span>
+          <h4>Pest control company in Borivali, Mumbai</h4>
+          <p class="text-secondary small">Same-day residential and society pest control now covers the Borivali belt with a dedicated technician team.</p>
+          <a href="contact.html" class="update-link">Enquire <i class="bi bi-arrow-right arrow"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="update-card">
+          <span class="update-date">23 Mar 2026</span>
+          <h4>Rat control services near me</h4>
+          <p class="text-secondary small">Physical rat-guard barriers plus baiting programmes for buildings reporting rodent movement along risers and ropes.</p>
+          <a href="services.html#rodent" class="update-link">See Rodent Control <i class="bi bi-arrow-right arrow"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="update-card">
+          <span class="update-date">29 Dec 2025</span>
+          <h4>Pest control service in Mumbai</h4>
+          <p class="text-secondary small">An overview of how our nine treatment categories map onto Mumbai's most common household and commercial pest issues.</p>
+          <a href="about.html" class="update-link">Read More <i class="bi bi-arrow-right arrow"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container-xl">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow d-inline-flex">Trusted Locally</span>
+      <h2 class="section-title mt-3">What Mumbai households say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"Termite treatment was thorough and the smell cleared within hours. Technician explained every step before starting."</p>
+          <div class="who">— Housing Society, Malad</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"Booked the mosquito fogging for our building compound — arrived on time at dusk exactly as scheduled."</p>
+          <div class="who">— Facility Manager, Mira Road</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"Bedbug problem in the bedroom is gone after one visit. Follow-up call came exactly as promised."</p>
+          <div class="who">— Resident, Dahisar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="section-tight">
+  <div class="container-xl">
+    <div class="promo-card reveal">
+      <div class="row align-items-center gy-4 position-relative" style="z-index: 2;">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-2" style="color:#fff;">Spotted a pest? Get a technician on site.</h2>
+          <p class="section-lede mb-0" style="color:rgba(255,255,255,.75);">Call now or book online — free inspection, transparent treatment ticket, same-day slots most weeks.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="contact.html" class="btn-nps">Book Appointment</a>
+          <a href="tel:08048039717" class="btn-nps on-dark ms-2 mt-3 mt-lg-0">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-nps">
+  <div class="container-xl">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 mb-3 text-decoration-none" href="index.html">
+          <img src="logo.svg" alt="Natural Pest Solutions Logo" class="brand-logo" style="height: 42px; width: auto;">
+          <div>
+            <span class="brand-mark">Natural Pest Solutions</span>
+          </div>
+        </a>
+        <p class="mt-3" style="max-width:32ch;">Health-first pest management for homes, offices and housing societies across Mumbai.</p>
+        <div class="d-flex gap-3 mt-4 social-row">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/918655006819" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="mailto:info@naturalpestsolutions.in" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Termite Control</a></li>
+          <li><a href="services.html">Mosquito Control</a></li>
+          <li><a href="services.html">Bedbugs Service</a></li>
+          <li><a href="services.html">Rodent Control</a></li>
+          <li><a href="services.html">General Pest Control</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h5>Get in Touch</h5>
+        <ul>
+          <li><i class="bi bi-telephone me-2"></i><a href="tel:+919987294759">+91 9987294759</a></li>
+          <li><i class="bi bi-whatsapp me-2"></i><a href="tel:+918655006819">+91 86550 06819</a></li>
+          <li><i class="bi bi-envelope me-2"></i><a href="mailto:info@naturalpestsolutions.in">info@naturalpestsolutions.in</a></li>
+          <li><i class="bi bi-geo-alt me-2"></i><a href="https://maps.google.com/?q=Mumbai,400066,India" target="_blank" rel="noopener">Mumbai, 400066, India (View on Google Maps)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 Natural Pest Solutions. All rights reserved.</span>
+      <span>Site rebuilt from naturalpestsolutions.co.in</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<div class="fab-stack">
+  <a href="https://wa.me/918655006819" class="fab wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+  <a href="tel:08048039717" class="fab call" aria-label="Call us"><i class="bi bi-telephone-fill"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
